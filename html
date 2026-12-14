@@ -1,0 +1,702 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1B3B2D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SafSu">
+    <title>SafSu • Kişisel Su Orucu & Spora Başlangıç</title>
+
+    <style>
+        /* ==================== EDİTORYAL DOĞAL TEMA (SICAK KETEN, ORMAN YEŞİLİ, TERRACOTTA) ==================== */
+        :root {
+            --linen-50: #FCFBF8;
+            --linen-100: #F6F3EC;
+            --linen-200: #ECE6DA;
+            --linen-300: #DDD3C0;
+            --forest-900: #11261D;
+            --forest-800: #1B3B2D;
+            --forest-700: #285240;
+            --forest-100: #E5EDE9;
+            --clay-600: #AE4E2D;
+            --clay-500: #C86441;
+            --clay-100: #F9EBE6;
+            --ink-900: #171C19;
+            --ink-700: #4A534C;
+            --ink-500: #737D75;
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --shadow-card: 0 6px 24px -6px rgba(23, 28, 25, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--linen-200);
+            color: var(--ink-900);
+            line-height: 1.45;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding-bottom: 92px;
+        }
+
+        .serif {
+            font-family: Georgia, "Times New Roman", Times, serif;
+        }
+
+        .mono {
+            font-variant-numeric: tabular-nums;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* Ana Mobil Kabuk */
+        .app-shell {
+            width: 100%;
+            max-width: 460px;
+            min-height: 100vh;
+            background-color: var(--linen-100);
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+        }
+
+        @media (min-width: 500px) {
+            .app-shell {
+                margin: 16px 0;
+                min-height: calc(100vh - 32px);
+                border-radius: 32px;
+                border: 1px solid var(--linen-300);
+                overflow: hidden;
+            }
+        }
+
+        /* Üst Bar */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(246, 243, 236, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--linen-300);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--forest-800);
+            color: var(--linen-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink-900);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .save-badge {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            background: var(--forest-100);
+            color: var(--forest-800);
+            padding: 2px 7px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .save-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--forest-800);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--ink-700);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Genel Butonlar */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--linen-50);
+            border: 1px solid var(--linen-300);
+            color: var(--forest-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-download-app {
+            background: var(--forest-800);
+            color: var(--linen-50);
+            padding: 8px 12px;
+            border-radius: 11px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--forest-800);
+            color: var(--linen-50);
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px -4px rgba(27, 59, 45, 0.35);
+        }
+
+        .btn-clay {
+            background: var(--clay-500);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-secondary {
+            background: var(--linen-200);
+            color: var(--ink-900);
+            padding: 10px 14px;
+            border-radius: 13px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Ana İçerik Alanı */
+        .main-content {
+            padding: 14px 16px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tab-panel {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .tab-panel.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Kart Yapıları */
+        .card {
+            background: var(--linen-50);
+            border: 1px solid var(--linen-300);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card-tinted {
+            background: #EFE9DC;
+            border: 1px solid #D5CBB7;
+            border-radius: var(--radius-lg);
+            padding: 12px 14px;
+        }
+
+        /* Yılbaşı Kartı */
+        .nye-card {
+            background: linear-gradient(145deg, var(--forest-800), var(--forest-900));
+            color: var(--linen-50);
+            border-radius: var(--radius-xl);
+            padding: 16px;
+            box-shadow: 0 10px 25px -8px rgba(17, 38, 29, 0.45);
+        }
+
+        .nye-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .nye-tag {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #C7D6CE;
+        }
+
+        .nye-badge {
+            background: var(--clay-500);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+
+        .nye-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .nye-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 8px 4px;
+            text-align: center;
+        }
+
+        .nye-num {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .nye-lbl {
+            font-size: 10px;
+            color: #C7D6CE;
+        }
+
+        /* Halka Sayaç */
+        .ring-wrap {
+            position: relative;
+            width: 224px;
+            height: 224px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .ring-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+        }
+
+        /* İstatistik Gridleri */
+        .stats-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .stats-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: var(--linen-100);
+            border: 1px solid var(--linen-300);
+            border-radius: 15px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--ink-700);
+            display: block;
+        }
+
+        .stat-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink-900);
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* Fizyolojik Evre Çubuğu */
+        .stage-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--clay-100);
+            color: var(--clay-600);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 99px;
+        }
+
+        /* Fotoğraf Slotları */
+        .photo-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .photo-slot {
+            aspect-ratio: 3 / 4;
+            border-radius: 16px;
+            border: 1.5px dashed var(--linen-300);
+            background: var(--linen-100);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .photo-del-btn {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            z-index: 5;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(17, 38, 29, 0.82);
+            color: #fff;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .day-chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .day-chips::-webkit-scrollbar { display: none; }
+
+        .day-chip {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--linen-100);
+            border: 1px solid var(--linen-300);
+            color: var(--ink-700);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .day-chip.active {
+            background: var(--forest-800);
+            color: var(--linen-50);
+            border-color: var(--forest-800);
+        }
+
+        /* Form Inputları */
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-700);
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 13px;
+            border: 1px solid var(--linen-300);
+            background: var(--linen-100);
+            color: var(--ink-900);
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .field-input:focus {
+            outline: none;
+            border-color: var(--forest-800);
+            background: #fff;
+        }
+
+        /* Alt Navigasyon */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 460px;
+            background: rgba(252, 251, 248, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--linen-300);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 7px 6px 10px;
+            z-index: 35;
+        }
+
+        @media (min-width: 500px) {
+            .bottom-nav {
+                border-radius: 0 0 32px 32px;
+                bottom: 16px;
+            }
+        }
+
+        .nav-item {
+            background: transparent;
+            color: var(--ink-500);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 2px;
+            border-radius: 13px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .nav-item.active {
+            color: var(--forest-800);
+            background: var(--linen-200);
+        }
+
+        /* Modallar */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(17, 38, 29, 0.62);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--linen-50);
+            border: 1px solid var(--linen-300);
+            border-radius: 26px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Toast Bildirimi */
+        .toast {
+            position: fixed;
+            top: 72px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            z-index: 80;
+            background: var(--forest-900);
+            color: var(--linen-50);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Su Bardakları */
+        .cups-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+        }
+
+        .cup-btn {
+            height: 36px;
+            border-radius: 11px;
+            border: 1px solid var(--linen-300);
+            background: var(--linen-100);
+            color: var(--ink-500);
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cup-btn.filled {
+            background: var(--forest-800);
+            color: var(--linen-50);
+            border-color: var(--forest-800);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- ÜST BAŞLIK -->
+    <header class="app-header">
+        <div class="brand-wrap">
+            <div class="brand-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+            </div>
+            <div style="min-width:0;">
+                <div class="brand-title serif">
+                    SafSu
+                    <span class="save-badge" onclick="openProfileModal()">
+                        <span class="save-dot"></span>
+                        <span id="save-status-text">Kayıtlı ✓</span>
+                    </span>
+                </div>
+                <div id="header-greeting" class="brand-sub">Kişisel Arınma & Spora Hazırlık</div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-icon" onclick="openProfileModal()" title="Ölçülerim & Yedek">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+            <button class="btn-download-app" onclick="openDownloadModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Telefonuma İndir</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- TOAST BİLDİRİMİ -->
+    <div id="toast" class="toast">Kaydedildi</div>
+
+    <!-- ANA İÇERİK -->
+    <main class="main-content">
+
+        <!-- ==================== 1. SEKME: SAYAÇ & ANALİZ ==================== -->
+        <section id="panel-dashboard" class="tab-panel active">
+
+            <!-- Yılbaşı Geri Sayım Kartı -->
+            <div class="nye-card">
+                <div class="nye-top">
+                    <div>
+                        <span class="nye-tag">31 Aralık 2026 • Yılbaşı Partisi</span>
+                        <h2 class="serif" style="font-size:17px; margin-top:2p
